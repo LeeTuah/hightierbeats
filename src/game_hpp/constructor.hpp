@@ -104,7 +104,6 @@ inline Game::Game(GLFWwindow* win, int width, int height) {
 	enable_bloom = false;
 	enable_vignette = false;
 	enable_motion_blur = false;
-	enable_hdr_tonemapping = false;
 	enable_deflection_sparks = false; // compute shader to generate glowing sparks when shield blocks an object
 
 	MenuTile base_tile;

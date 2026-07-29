@@ -62,7 +62,6 @@ inline void Game::render() {
 	glActiveTexture(GL_TEXTURE0);
 	postprocess_shader->set_int("tex", 0);
 
-	postprocess_shader->set_bool("hdr", enable_hdr_tonemapping);
 	postprocess_shader->set_bool("chromatic", enable_chromatic_aberration and ingame);
 	postprocess_shader->set_float2("ca_offset", glm::vec2(ca_offset));
 

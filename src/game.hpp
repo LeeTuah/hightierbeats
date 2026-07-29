@@ -153,6 +153,7 @@ int random_number(int begin = -100, int end = 100) {
 }
 
 // FIXME: all the menu elements are hardcoded, fix them
+// FIXME: make it so that disabling hdr tonemapping doesnt change the fbo to GL_RGB (keep it at GL_RGB16F).
 class Game {
 public:
 	GameState game_state;
@@ -204,7 +205,7 @@ public:
 	float ca_offset, max_ca_offset;
 
 	bool enable_chromatic_aberration, enable_bloom, enable_vignette;
-	bool enable_motion_blur, enable_hdr_tonemapping, enable_deflection_sparks;
+	bool enable_motion_blur, enable_deflection_sparks;
 
 	Shader* main_shader;
 	Shader* text_shader;

@@ -16,7 +16,7 @@ if [ ! -f "builds/glad.o" ] || [ ! -f "builds/imgui.o" ]; then
 fi
 
 echo "Compiling and linking HighTierBeats..."
-g++ -std=c++23 src/main.cpp builds/*.o -o src/HighTierBeats -Iinclude -Isrc -lglfw -lGL -lfreetype -lm -lpthread -ldl
+g++ -std=c++23 src/main.cpp builds/*.o -o src/HighTierBeats -Iinclude -Isrc -I/usr/include/freetype2 -lglfw -lGL -lfreetype -lm -lpthread -ldl
 
 echo "Build Complete!"
 

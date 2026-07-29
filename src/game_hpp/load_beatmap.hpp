@@ -299,7 +299,6 @@ inline void Game::load_settings_file() {
 		enable_bloom = settings_json["video"]["bloom"];
 		enable_vignette = settings_json["video"]["vignette"];
 		enable_motion_blur = settings_json["video"]["motion_blur"];
-		enable_hdr_tonemapping = settings_json["video"]["hdr"];
 		enable_deflection_sparks = settings_json["video"]["deflection_sparks"];
 		enable_chromatic_aberration = settings_json["video"]["chromatic_aberration"];
 	} catch (json::exception &e) {

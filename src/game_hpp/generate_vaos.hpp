@@ -392,8 +392,8 @@ inline void Game::generate_VAOs() {
 	glBindTexture(GL_TEXTURE_2D, fbo_color_buffer);
 
 	glTexImage2D(
-		GL_TEXTURE_2D, 0, (enable_hdr_tonemapping)? GL_RGB16F : GL_RGB, 
-		SCR_WIDTH, SCR_HEIGHT, 0, GL_RGB, (enable_hdr_tonemapping)? GL_FLOAT : GL_UNSIGNED_BYTE, NULL
+		GL_TEXTURE_2D, 0, GL_RGB16F, 
+		SCR_WIDTH, SCR_HEIGHT, 0, GL_RGB, GL_FLOAT, NULL
 	);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
@@ -424,7 +424,7 @@ inline void Game::generate_VAOs() {
 	glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, ms_color_buffer);
 	glTexImage2DMultisample(
 		GL_TEXTURE_2D_MULTISAMPLE, msaa_rectified_samples, 
-		(enable_hdr_tonemapping)? GL_RGB16F : GL_RGB, SCR_WIDTH, SCR_HEIGHT, GL_TRUE
+		GL_RGB16F, SCR_WIDTH, SCR_HEIGHT, GL_TRUE
 	);
 	glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, 0);
 	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D_MULTISAMPLE, ms_color_buffer, 0);
@@ -484,8 +484,8 @@ inline void Game::resize_fbo(int width, int height) {
 
 	glBindTexture(GL_TEXTURE_2D, fbo_color_buffer);
 	glTexImage2D(
-		GL_TEXTURE_2D, 0, (enable_hdr_tonemapping)? GL_RGB16F : GL_RGB, 
-		width, height, 0, GL_RGB, (enable_hdr_tonemapping)? GL_FLOAT : GL_UNSIGNED_BYTE, NULL
+		GL_TEXTURE_2D, 0, GL_RGB16F, 
+		width, height, 0, GL_RGB, GL_FLOAT, NULL
 	);
 	glBindTexture(GL_TEXTURE_2D, 0);
 
@@ -500,7 +500,7 @@ inline void Game::resize_fbo(int width, int height) {
 	glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, ms_color_buffer);
 	glTexImage2DMultisample(
 		GL_TEXTURE_2D_MULTISAMPLE, msaa_rectified_samples, 
-		(enable_hdr_tonemapping)? GL_RGB16F : GL_RGB, width, height, GL_TRUE
+		GL_RGB16F, width, height, GL_TRUE
 	);
 	glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, 0);
 

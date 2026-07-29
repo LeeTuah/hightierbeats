@@ -343,15 +343,6 @@ inline void Game::render_menu() {
 					ImGui::TextDisabled("Adds color shifting to the screen");
 					for (int i = 0; i < total_spacing_between_settings_items; i++) ImGui::Spacing();
 
-					ImGui::Text("HDR Tonemapping (WIP) ");
-					ImGui::SameLine();
-					if (ImGui::Checkbox("##hdr_tonemapping", &enable_hdr_tonemapping)) {
-						settings_json["video"]["hdr"] = enable_hdr_tonemapping;
-						save_settings_file();
-					}
-					ImGui::TextDisabled("Adapting the game brightness to the display");
-					for (int i = 0; i < total_spacing_between_settings_items; i++) ImGui::Spacing();
-
 					ImGui::BeginDisabled();
 
 					ImGui::Text("Bloom (WIP) ");

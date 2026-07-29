@@ -8,16 +8,10 @@ uniform sampler2D tex;
 uniform bool chromatic;
 uniform vec2 ca_offset;
 
-uniform bool hdr;
 uniform bool vignette;
 
 void main() {
 	vec4 result = texture(tex, tex_coords);
-
-	if (hdr) {
-		float exposure = 1.0f;
-		result.rgb = vec3(1.0f) - exp(-result.rgb * exposure);
-	}
 
 	if (chromatic) {
 		vec2 direction = tex_coords - vec2(0.5f, 0.3f);
