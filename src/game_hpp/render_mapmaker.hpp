@@ -6,7 +6,7 @@
 inline void Game::render_mapmaker() {
 	projection = glm::perspective(camera->zoom, (float)SCR_WIDTH / (float)SCR_HEIGHT, 0.1f, 100.0f);
 	view = camera->get_lookat_matrix();
-	text_projection = glm::ortho(0.0f, (float)SCR_WIDTH, 0.0f, (float)SCR_HEIGHT);
+	text_projection = glm::ortho(0.0f, VIRTUAL_WIDTH, 0.0f, VIRTUAL_HEIGHT);
 	model = glm::mat4(1.0f);
 
 	glm::vec3 core_elevation(0.0f, 2.5f, 0.0f);

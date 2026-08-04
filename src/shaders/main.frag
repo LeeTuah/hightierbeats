@@ -20,38 +20,6 @@ struct DirLight {
 	vec3 color;
 };
 
-struct PointLight {
-	vec3 position;
-
-	float constant;
-	float linear;
-	float quadratic;
-
-	vec3 ambient;
-	vec3 diffuse;
-	vec3 specular;
-
-	vec3 color;
-};
-
-struct Spotlight {
-	vec3 position;
-	vec3 direction;
-
-	float inner_cutoff;
-	float outer_cutoff;
-
-	float constant;
-	float linear;
-	float quadratic;
-
-	vec3 ambient;
-	vec3 diffuse;
-	vec3 specular;
-	
-	vec3 color;
-};
-
 vec3 calculate_dir_light(DirLight light, Shard shard, vec3 viewer_dirn, vec3 normal) {
 	vec3 light_dirn = normalize(-(light.direction));
 
@@ -73,11 +41,10 @@ vec3 calculate_dir_light(DirLight light, Shard shard, vec3 viewer_dirn, vec3 nor
 	return (ambient_light + diffuse_light + specular_light);
 }
 
-
 in vec3 frag_pos;
 in vec3 normal;
 
-out vec4 FragColor;
+out vec4 frag_color;
 
 uniform vec3 viewer_pos;
 uniform Shard shard;
@@ -95,5 +62,5 @@ void main() {
 	for (int i = 0; i < allocated_suns; i++)
 		result += calculate_dir_light(suns[i], shard, viewer_dirn, norm);
 
-	FragColor = vec4(result * shard.color, 1.0f);
+	frag_color = vec4(result * shard.color, 1.0f);
 }

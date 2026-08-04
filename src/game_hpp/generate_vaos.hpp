@@ -482,6 +482,9 @@ inline void Game::resize_fbo(int width, int height) {
 	SCR_WIDTH = width;
 	SCR_HEIGHT = height;
 
+	VIRTUAL_HEIGHT = 720.0f;
+	VIRTUAL_WIDTH = VIRTUAL_HEIGHT * ((float)width / (float)height);
+
 	glBindTexture(GL_TEXTURE_2D, fbo_color_buffer);
 	glTexImage2D(
 		GL_TEXTURE_2D, 0, GL_RGB16F, 
@@ -508,14 +511,16 @@ inline void Game::resize_fbo(int width, int height) {
 	glRenderbufferStorageMultisample(GL_RENDERBUFFER, msaa_rectified_samples, GL_DEPTH24_STENCIL8, SCR_WIDTH, SCR_HEIGHT);
 	glBindRenderbuffer(GL_RENDERBUFFER, 0);
 
-	glm::vec3 base_position(SCR_WIDTH / 2.0f, SCR_HEIGHT / 2.0f + 10.0f, 1.0f), offset(0.0f, 70.0f, 0.0f);
+	glm::vec3 base_position(VIRTUAL_WIDTH / 2.0f, VIRTUAL_HEIGHT / 2.0f + 10.0f, 1.0f), offset(0.0f, 70.0f, 0.0f);
 	for (auto i = 0; i < pause_menu_tiles.size(); i++)
 		pause_menu_tiles[i]->position = base_position - ((float)i * offset);
 
-	base_position = glm::vec3(0.80f * SCR_WIDTH, 0.80f * SCR_HEIGHT, 1.0f);
-	offset = glm::vec3(0.0f, 0.20f * SCR_HEIGHT, 0.0f);
+	base_position = glm::vec3(0.80f * VIRTUAL_WIDTH, 0.80f * VIRTUAL_HEIGHT, 1.0f);
+	offset = glm::vec3(0.0f, 0.20f * VIRTUAL_HEIGHT, 0.0f);
 	for (auto i = 0; i < main_menu_tiles.size(); i++)
 		main_menu_tiles[i]->position = base_position - ((float)i * offset);
+
+	ImGui::GetIO().FontGlobalScale = (float)height / VIRTUAL_HEIGHT;
 }
 
 # endif

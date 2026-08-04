@@ -8,6 +8,9 @@ inline Game::Game(GLFWwindow* win, int width, int height) {
 	SCR_WIDTH = width;
 	SCR_HEIGHT = height;
 
+	VIRTUAL_WIDTH = 1280.0f;
+	VIRTUAL_HEIGHT = 720.0f;
+
 	game_state = GAME_MAIN_MENU;
 	health_point = 100;
 	score_point = 0;
@@ -47,7 +50,7 @@ inline Game::Game(GLFWwindow* win, int width, int height) {
 	float labels_x_offset = -195.0f, label_y_offset = -100.0f, label_gap = -50.0f;
 
 	WinLabels base_label;
-	base_label.position = glm::vec3(SCR_WIDTH / 2 + labels_x_offset, SCR_HEIGHT / 2 + label_y_offset, 0.0f);
+	base_label.position = glm::vec3(VIRTUAL_WIDTH / 2 + labels_x_offset, VIRTUAL_HEIGHT / 2 + label_y_offset, 0.0f);
 	base_label.scale = win_label_init_scale;
 	base_label.rotation_angle = win_label_init_angle;
 	base_label.animated = false;
@@ -75,7 +78,7 @@ inline Game::Game(GLFWwindow* win, int width, int height) {
 	press_enter_label->x_offset = 199.0f;
 
 	WinLabels* skill_rating_label = new WinLabels(base_label);
-	skill_rating_label->position = glm::vec3(SCR_WIDTH / 2 + skill_rating_x_offset, SCR_HEIGHT / 2 + 50.0f, 0.0f);
+	skill_rating_label->position = glm::vec3(VIRTUAL_WIDTH / 2 + skill_rating_x_offset, VIRTUAL_HEIGHT / 2 + 50.0f, 0.0f);
 	skill_rating_label->scale = win_skill_rating_init_scale;
 	skill_rating_label->big_label = true;
 	skill_rating_label->x_offset = 145.0f;
@@ -101,10 +104,7 @@ inline Game::Game(GLFWwindow* win, int width, int height) {
 	ca_offset = 0.0f;
 
 	enable_chromatic_aberration = false;
-	enable_bloom = false;
 	enable_vignette = false;
-	enable_motion_blur = false;
-	enable_deflection_sparks = false; // compute shader to generate glowing sparks when shield blocks an object
 
 	MenuTile base_tile;
 	const float menu_tiles_gap = 110.0f;
@@ -112,7 +112,7 @@ inline Game::Game(GLFWwindow* win, int width, int height) {
 	menu_input_process_delay = 0.250f;
 	last_menu_input_time = 0.0f;
 
-	base_tile.position = glm::vec3(SCR_WIDTH - 250, SCR_HEIGHT - 200, 1.0f);
+	base_tile.position = glm::vec3(VIRTUAL_WIDTH - 250, VIRTUAL_HEIGHT - 200, 1.0f);
 	base_tile.scale = glm::vec3(1.0f);
 	base_tile.color = glm::vec3(0.9f);
 
@@ -149,7 +149,7 @@ inline Game::Game(GLFWwindow* win, int width, int height) {
 	current_menu_tile = main_menu_tiles.begin();
 	last_menu_tile = main_menu_tiles.end();
 
-	base_tile.position = glm::vec3(SCR_WIDTH / 2, SCR_HEIGHT / 2 + 10.0f, 1.0f);
+	base_tile.position = glm::vec3(VIRTUAL_WIDTH / 2, VIRTUAL_HEIGHT / 2 + 10.0f, 1.0f);
 	base_tile.scale = glm::vec3(0.6f);
 	base_tile.color = glm::vec3(0.9f);
 
@@ -271,11 +271,13 @@ inline Game::Game(GLFWwindow* win, int width, int height) {
 		std::cout << "[!] Scoreboard punch in sound failed to load!" << std::endl;
 	}
 
+	current_hit_sound_index = 0;
 	for (int i = 0; i < TOTAL_HIT_SOUNDS; i++) {
 		if (ma_sound_init_from_file(&audio_engine, "assets/glass_hitting_metal.wav", 0, 0, NULL, &hit_sounds[i]) != MA_SUCCESS)
 			std::cout << "[!] Hit sound " << i + 1 <<" failed to load!" << std::endl;
 	}
 
+	current_dmg_sound_index = 0;
 	for (int i = 0; i < TOTAL_HIT_SOUNDS; i++) {
 		if (ma_sound_init_from_file(&audio_engine, "assets/core_taking_damage.wav", 0, 0, NULL, &dmg_sounds[i]) != MA_SUCCESS)
 			std::cout << "[!] Damage sound " << i + 1 <<" failed to load!" << std::endl;
@@ -354,4 +356,3 @@ inline Game::~Game() {
 }
 
 # endif
-

@@ -6,17 +6,13 @@
     "game": {
         "auto_restart_on_loss": true,
         "background_dim": 0.7379999756813049,
-        "win_style_animation": 0
+        "win_style_animation": 1
     },
     "video": {
-        "bloom": true,
         "chromatic_aberration": true,
-        "deflection_sparks": true,
-        "hdr": false,
-        "motion_blur": true,
         "msaa": 4,
         "show_fps": true,
-        "vignette": false,
+        "vignette": true,
         "vsync": false
     }
 }

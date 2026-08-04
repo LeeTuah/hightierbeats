@@ -53,6 +53,7 @@ inline void Game::render() {
 	model = glm::mat4(1.0f);
 	model = glm::translate(model, glm::vec3(SCR_WIDTH / 2.0f, SCR_HEIGHT / 2.0f, 0.0f));
 	model = glm::scale(model, glm::vec3(SCR_WIDTH, SCR_HEIGHT, 1.0f));
+	text_projection = glm::ortho(0.0f, (float)SCR_WIDTH, 0.0f, (float)SCR_HEIGHT);
 
 	postprocess_shader->set_mat4("model", model);
 	postprocess_shader->set_mat4("view", glm::mat4(1.0f));

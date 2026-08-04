@@ -7,7 +7,7 @@ inline void Game::render_menu() {
 	glDisable(GL_DEPTH_TEST);
 
 	view = glm::mat4(1.0f);
-	text_projection = glm::ortho(0.0f, (float)SCR_WIDTH, 0.0f, (float)SCR_HEIGHT);
+	text_projection = glm::ortho(0.0f, VIRTUAL_WIDTH, 0.0f, VIRTUAL_HEIGHT);
 	model = glm::mat4(1.0f);
 
 	flat_shader->use();
@@ -50,7 +50,7 @@ inline void Game::render_menu() {
 
 	if (game_state == GAME_SELECTING_BEATMAP) {
 		for (auto beatmap_tile : beatmap_tiles) {
-			if (beatmap_tile->position.y > SCR_HEIGHT + 100.0f or beatmap_tile->position.y < -100.0f)
+			if (beatmap_tile->position.y > VIRTUAL_HEIGHT + 100.0f or beatmap_tile->position.y < -100.0f)
 				continue;
 
 			flat_shader->set_float3("color", beatmap_tile->color);
@@ -342,37 +342,6 @@ inline void Game::render_menu() {
 					}
 					ImGui::TextDisabled("Adds color shifting to the screen");
 					for (int i = 0; i < total_spacing_between_settings_items; i++) ImGui::Spacing();
-
-					ImGui::BeginDisabled();
-
-					ImGui::Text("Bloom (WIP) ");
-					ImGui::SameLine();
-					if (ImGui::Checkbox("##bloom", &enable_bloom)) {
-						settings_json["video"]["bloom"] = enable_bloom;
-						save_settings_file();
-					}
-					ImGui::TextDisabled("Glowing Effect for the shards and core");
-					for (int i = 0; i < total_spacing_between_settings_items; i++) ImGui::Spacing();
-
-					ImGui::Text("Motion Blur (WIP) ");
-					ImGui::SameLine();
-					if (ImGui::Checkbox("##motion_blur", &enable_motion_blur)) {
-						settings_json["video"]["motion_blur"] = enable_motion_blur;
-						save_settings_file();
-					}
-					ImGui::TextDisabled("Blurs the shards");
-					for (int i = 0; i < total_spacing_between_settings_items; i++) ImGui::Spacing();
-
-					ImGui::Text("Deflection Sparks (WIP) ");
-					ImGui::SameLine();
-					if (ImGui::Checkbox("##deflection_sparks", &enable_deflection_sparks)) {
-						settings_json["video"]["deflection_sparks"] = enable_deflection_sparks;
-						save_settings_file();
-					}
-					ImGui::TextDisabled("Sparks appear when a shard is successfully blocked");
-					for (int i = 0; i < total_spacing_between_settings_items; i++) ImGui::Spacing();
-
-					ImGui::EndDisabled();
 				}
 			} ImGui::EndChild();
 		} ImGui::End();

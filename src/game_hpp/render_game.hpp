@@ -6,7 +6,7 @@
 inline void Game::render_game() {
 	projection = glm::perspective(camera->zoom, (float)SCR_WIDTH / (float)SCR_HEIGHT, 0.1f, 100.0f);
 	view = camera->get_lookat_matrix();
-	text_projection = glm::ortho(0.0f, (float)SCR_WIDTH, 0.0f, (float)SCR_HEIGHT);
+	text_projection = glm::ortho(0.0f, VIRTUAL_WIDTH, 0.0f, VIRTUAL_HEIGHT);
 	model = glm::mat4(1.0f);
 
 	auto format_int_to_str = [&](int total_size, int number) {
@@ -241,7 +241,7 @@ inline void Game::render_game() {
 				glDrawArrays(GL_TRIANGLES, 0, 18);
 			}
 
-			vcr_osd_mono->render_text("PAUSED", SCR_WIDTH / 2 - 85.0f, SCR_HEIGHT / 2 + 85.0f, 1.0f, glm::vec3(1.0f));
+			vcr_osd_mono->render_text("PAUSED", VIRTUAL_WIDTH / 2 - 85.0f, VIRTUAL_HEIGHT / 2 + 85.0f, 1.0f, glm::vec3(1.0f));
 			
 			for (auto pause_tile : pause_menu_tiles) {
 				float pause_label_scale = 0.5f; 
@@ -265,9 +265,9 @@ inline void Game::render_game() {
 		if (fps_counter)
 			vcr_osd_mono->render_text(std::to_string((int)fps), 20, 20, 0.5f, glm::vec3(1.0f));
 
-		vcr_osd_mono->render_text(beat_timing_msg, (SCR_WIDTH / 2) - 20, SCR_HEIGHT - 100, 0.5f, beat_text_color);
-		vcr_osd_mono->render_text(score_msg, SCR_WIDTH - 147, SCR_HEIGHT - 50, 0.6f, glm::vec3(1.0f));
-		vcr_osd_mono->render_text(combo_msg, SCR_WIDTH - 80, SCR_HEIGHT - 80, 0.6f, glm::vec3(1.0f));
+		vcr_osd_mono->render_text(beat_timing_msg, (VIRTUAL_WIDTH / 2) - 20, VIRTUAL_HEIGHT - 100, 0.5f, beat_text_color);
+		vcr_osd_mono->render_text(score_msg, VIRTUAL_WIDTH - 147, VIRTUAL_HEIGHT - 50, 0.6f, glm::vec3(1.0f));
+		vcr_osd_mono->render_text(combo_msg, VIRTUAL_WIDTH - 80, VIRTUAL_HEIGHT - 80, 0.6f, glm::vec3(1.0f));
 	} else if (game_state == GAME_WIN) {
 		glDisable(GL_DEPTH_TEST);
 
@@ -309,7 +309,7 @@ inline void Game::render_game() {
 			if (win_screen_animation_completed)
 			vcr_osd_mono->render_text(
 				skill_rating, 
-				SCR_WIDTH / 2 + skill_rating_x_offset, SCR_HEIGHT / 2 + 50.0f, 
+				VIRTUAL_WIDTH / 2 + skill_rating_x_offset, VIRTUAL_HEIGHT / 2 + 50.0f, 
 				skill_rating_scale, glm::vec3(1.0f)
 			);
 
@@ -318,35 +318,35 @@ inline void Game::render_game() {
 			del_acc_str = std::format("{:.2f}", del_accuracy) + "%";
 
 			vcr_osd_mono->render_text(
-				"Score: ", SCR_WIDTH / 2 + labels_x_offset, SCR_HEIGHT / 2 + label_y_offset,
+				"Score: ", VIRTUAL_WIDTH / 2 + labels_x_offset, VIRTUAL_HEIGHT / 2 + label_y_offset,
 				0.6f, glm::vec3(1.0f)
 			);
 			vcr_osd_mono->render_text(
-				del_score_str, SCR_WIDTH / 2 + 60.0f, SCR_HEIGHT / 2 + label_y_offset,
+				del_score_str, VIRTUAL_WIDTH / 2 + 60.0f, VIRTUAL_HEIGHT / 2 + label_y_offset,
 				0.6f, glm::vec3(1.0f)
 			);
 
 			vcr_osd_mono->render_text(
-				"Accuracy: ", SCR_WIDTH / 2 + labels_x_offset, SCR_HEIGHT / 2 + label_y_offset + label_gap,
+				"Accuracy: ", VIRTUAL_WIDTH / 2 + labels_x_offset, VIRTUAL_HEIGHT / 2 + label_y_offset + label_gap,
 				0.6f, glm::vec3(1.0f)
 			);
 			vcr_osd_mono->render_text(
-				del_acc_str, SCR_WIDTH / 2 + 94.0f, SCR_HEIGHT / 2 + label_y_offset + label_gap,
+				del_acc_str, VIRTUAL_WIDTH / 2 + 94.0f, VIRTUAL_HEIGHT / 2 + label_y_offset + label_gap,
 				0.6f, glm::vec3(1.0f)
 			);
 			
 			vcr_osd_mono->render_text(
-				"Max Combo: ", SCR_WIDTH / 2 + labels_x_offset, SCR_HEIGHT / 2 + label_y_offset + 2 * label_gap,
+				"Max Combo: ", VIRTUAL_WIDTH / 2 + labels_x_offset, VIRTUAL_HEIGHT / 2 + label_y_offset + 2 * label_gap,
 				0.6f, glm::vec3(1.0f)
 			);
 			vcr_osd_mono->render_text(
-				del_combo_str, SCR_WIDTH / 2 + 128.0f, SCR_HEIGHT / 2 + label_y_offset + 2 * label_gap,
+				del_combo_str, VIRTUAL_WIDTH / 2 + 128.0f, VIRTUAL_HEIGHT / 2 + label_y_offset + 2 * label_gap,
 				0.6f, glm::vec3(1.0f)
 			);
 
 			if (win_screen_animation_completed)
 			vcr_osd_mono->render_text(
-				"Press ENTER to continue", SCR_WIDTH / 2 + labels_x_offset, SCR_HEIGHT / 2 + label_y_offset + 3 * label_gap,
+				"Press ENTER to continue", VIRTUAL_WIDTH / 2 + labels_x_offset, VIRTUAL_HEIGHT / 2 + label_y_offset + 3 * label_gap,
 				0.5f, glm::vec3(1.0f)
 			);
 		}

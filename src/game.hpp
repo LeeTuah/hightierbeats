@@ -152,8 +152,6 @@ int random_number(int begin = -100, int end = 100) {
 	return distribution(mt);
 }
 
-// FIXME: all the menu elements are hardcoded, fix them
-// FIXME: make it so that disabling hdr tonemapping doesnt change the fbo to GL_RGB (keep it at GL_RGB16F).
 class Game {
 public:
 	GameState game_state;
@@ -188,6 +186,7 @@ public:
 	Camera* camera;
 	GLFWwindow* window;
 	int SCR_WIDTH, SCR_HEIGHT;
+	float VIRTUAL_WIDTH, VIRTUAL_HEIGHT;
 	
 	unsigned int menu_tile_VAO, menu_tile_VBO;
 	unsigned int shard_VAO, shard_VBO;
@@ -204,8 +203,7 @@ public:
 	int msaa_samples, msaa_samples_int;
 	float ca_offset, max_ca_offset;
 
-	bool enable_chromatic_aberration, enable_bloom, enable_vignette;
-	bool enable_motion_blur, enable_deflection_sparks;
+	bool enable_chromatic_aberration, enable_vignette;
 
 	Shader* main_shader;
 	Shader* text_shader;

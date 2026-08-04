@@ -47,7 +47,7 @@ inline void Game::load_all_beatmaps() {
 			all_beatmaps_backgrounds.push_back(img_background);
 
 			BeatmapTile *bmt = new BeatmapTile();
-			bmt->position = glm::vec3(SCR_WIDTH - 250, 0.0f, 0.0f);
+			bmt->position = glm::vec3(VIRTUAL_WIDTH - 250, 0.0f, 0.0f);
 			bmt->scale = glm::vec3(1.0f);
 			bmt->color = glm::vec3(1.0f);
 
@@ -66,7 +66,7 @@ inline void Game::load_all_beatmaps() {
 	}
 
 	float gap_size = 110.0f;
-	float center = (float)SCR_HEIGHT / 2.0f;
+	float center = (float)VIRTUAL_HEIGHT / 2.0f;
 
 	for (auto i = 0; i < beatmap_tiles.size(); i++) {
 		float distance_from_center = i - current_user_beatmap_index;
@@ -296,10 +296,7 @@ inline void Game::load_settings_file() {
 		else if (msaa_samples == 8)  msaa_samples_int = 3;
 		else if (msaa_samples == 16) msaa_samples_int = 4;
 
-		enable_bloom = settings_json["video"]["bloom"];
 		enable_vignette = settings_json["video"]["vignette"];
-		enable_motion_blur = settings_json["video"]["motion_blur"];
-		enable_deflection_sparks = settings_json["video"]["deflection_sparks"];
 		enable_chromatic_aberration = settings_json["video"]["chromatic_aberration"];
 	} catch (json::exception &e) {
 		std::cout << "Error while loading the settings file! " << std::endl << "Error: " << e.what() << std::endl;
